@@ -381,15 +381,47 @@ section,.sponsors-section{scroll-margin-top:76px;}
 @media(max-width:540px){.gallery-slider-track{aspect-ratio:4/3;}}
 
 /* Sponsors grid */
-.sponser-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:1000px;margin:0 auto;}
-.sponser-card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 18px;border-radius:18px;background:rgba(14,14,14,.7);border:1px solid rgba(180,180,180,.12);transition:.3s;}
-.sponser-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 0 24px rgba(212,175,55,.12);}
-.sponser-logo{height:72px;width:100%;display:flex;align-items:center;justify-content:center;}
-.sponser-logo img{height:100%;width:auto;max-width:100%;object-fit:contain;}
-.sponser-logo.nologo::after{content:attr(data-name);color:#bbb;font-size:13px;letter-spacing:2px;text-align:center;}
-.sponser-name{color:#bbb;font-size:11px;letter-spacing:2px;text-transform:uppercase;text-align:center;}
+.sponsor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:1000px;margin:0 auto;}
+.sponsor-card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 18px;border-radius:18px;background:rgba(14,14,14,.7);border:1px solid rgba(180,180,180,.12);transition:.3s;}
+.sponsor-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 0 24px rgba(212,175,55,.12);}
+.sponsor-logo{height:72px;width:100%;display:flex;align-items:center;justify-content:center;}
+.sponsor-logo img{height:100%;width:auto;max-width:100%;object-fit:contain;}
+.sponsor-logo.nologo::after{content:attr(data-name);color:#bbb;font-size:13px;letter-spacing:2px;text-align:center;}
+.sponsor-name{color:#bbb;font-size:11px;letter-spacing:2px;text-transform:uppercase;text-align:center;}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+
+/* ===== READABILITY + SPONSOR SECTION POLISH ===== */
+body { color: #f2f2f2; }
+.section-title { color: #f5f5f5 !important; }
+.section-title span, .sponsors-title span { color: #f5c542 !important; }
+.section-sub { color: #c4c4c4 !important; }
+.about-card h3, .project-card h3, .domain-info h3,
+.achieve-event-name, .event-info h3, .modal-domain-title,
+.modal-lead .lead-name, .member-name-bar .member-name,
+.faculty-name, .president-card .pres-name,
+.sponsor-inquiry-head h2 { color: #f2f2f2 !important; }
+.about-card p, .project-card p, .domain-info p, .event-info p,
+.faculty-desc, .footer p, .footer ul li a, .footer-copy,
+.sponsors-sub, .faculty-title, .stat-label { color: #c0c0c0 !important; }
+.navbar nav a, .mobile-nav a { color: #d0d0d0; }
+.navbar nav a:hover, .mobile-nav a:hover,
+.navbar nav a.active { color: #ffffff; }
+.sponsor-inquiry-head p { color: #c7c7c7 !important; }
+.sponsor-field label { color: #eeeeee !important; }
+.sponsor-field input, .sponsor-field textarea { color: #ffffff !important; }
+.sponsor-field input::placeholder,
+.sponsor-field textarea::placeholder { color: #a8a8a8 !important; opacity: 1; }
+.sponsor-submit { background: #f5c542; color: #080808; font-weight: 600; }
+.sponsor-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; max-width:1000px; margin:0 auto; }
+.sponsor-card { display:flex; flex-direction:column; align-items:center; gap:14px; padding:26px 18px; border-radius:18px; background:rgba(18,18,18,.9); border:1px solid rgba(212,175,55,.22); transition:.3s; }
+.sponsor-card:hover { transform:translateY(-5px); border-color:#d4af37; box-shadow:0 0 24px rgba(212,175,55,.12); }
+.sponsor-logo { height:72px; width:100%; display:flex; align-items:center; justify-content:center; }
+.sponsor-logo img { height:100%; width:auto; max-width:100%; object-fit:contain; }
+.sponsor-logo.nologo::after { content:attr(data-name); color:#eeeeee; font-size:13px; letter-spacing:1px; text-align:center; }
+.sponsor-name { color:#eeeeee; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; text-align:center; }
+@media(max-width:650px) { .sponsor-inquiry { margin:30px 5%; padding:45px 6%; } }
+
 </style>
 </head>
 <body>
@@ -405,7 +437,7 @@ section,.sponsors-section{scroll-margin-top:76px;}
     <a href="#team">Team</a>
     <a href="#events">Events</a>
     <a href="#contact">Contact</a>
-    <a href="#sponser">Sponsors</a>
+    <a href="#sponsors">Sponsors</a>
     <a class="join-btn" href="#join">Join Us</a>
   </nav>
   <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
@@ -423,7 +455,7 @@ section,.sponsors-section{scroll-margin-top:76px;}
   <a href="#team" onclick="closeMobileNav()">Team</a>
   <a href="#events" onclick="closeMobileNav()">Events</a>
   <a href="#contact" onclick="closeMobileNav()">Contact</a>
-  <a href="#sponser" onclick="closeMobileNav()">Sponsors</a>
+  <a href="#sponsors" onclick="closeMobileNav()">Sponsors</a>
   <a class="join-btn" href="#join" onclick="closeMobileNav()">Join Us</a>
 </div>
 
@@ -906,20 +938,8 @@ section,.sponsors-section{scroll-margin-top:76px;}
 </section>
 
 
-<!-- SPONSORS -->
-<section id="sponser">
-  <h2 class="section-title">Our <span>Sponsors & Partners</span></h2>
-  <p class="section-sub">Proud partners powering our innovation</p>
-  <div class="sponser-grid">
-    <div class="sponser-card"><div class="sponser-logo" data-name="SolidWorks"><img src="solidworks.png" alt="SolidWorks" onerror="this.style.display='none';this.parentNode.classList.add('nologo')"></div><div class="sponser-name">SolidWorks</div></div>
-    <div class="sponser-card"><div class="sponser-logo" data-name="Quantum Guides"><img src="quantumglide.png" alt="Quantum Guides" onerror="this.style.display='none';this.parentNode.classList.add('nologo')"></div><div class="sponser-name">Quantum Guides</div></div>
-    <div class="sponser-card"><div class="sponser-logo" data-name="Ansys"><img src="ansys.png" alt="Ansys" onerror="this.style.display='none';this.parentNode.classList.add('nologo')"></div><div class="sponser-name">Ansys</div></div>
-    <div class="sponser-card"><div class="sponser-logo" data-name="Indian Society of Automation"><img src="isa.png" alt="Indian Society of Automation" onerror="this.style.display='none';this.parentNode.classList.add('nologo')"></div><div class="sponser-name">Indian Society of Automation</div></div>
-  </div>
-</section>
-
 <!-- SPONSORSHIP INQUIRY -->
-<section class="sponsor-inquiry" id="sponsor-inquiry">
+<section class="sponsor-inquiry" id="sponsors">
   <div class="sponsor-inquiry-head">
     <div class="sponsor-inquiry-kicker">SUPPORT STUDENT INNOVATION</div>
     <h2>Build the future.<br><span>Build it with us.</span></h2>
@@ -935,6 +955,20 @@ section,.sponsors-section{scroll-margin-top:76px;}
   </form>
 </section>
 
+
+
+
+<!-- SPONSORS -->
+<section id="sponsor-partners">
+  <h2 class="section-title">Our <span>Sponsors & Partners</span></h2>
+  <p class="section-sub">Proud partners powering our innovation</p>
+  <div class="sponsor-grid">
+    <div class="sponsor-card"><div class="sponsor-logo" data-name="SolidWorks"><img src="solidworks.png" alt="SolidWorks" onerror="this.style.display='none';this.parentNode.classList.add('nologo')"></div><div class="sponsor-name">SolidWorks</div></div>
+    <div class="sponsor-card"><div class="sponsor-logo" data-name="Quantum Guides"><img src="quantumglide.png" alt="Quantum Guides" onerror="this.style.display='none';this.parentNode.classList.add('nologo')"></div><div class="sponsor-name">Quantum Guides</div></div>
+    <div class="sponsor-card"><div class="sponsor-logo" data-name="Ansys"><img src="ansys.png" alt="Ansys" onerror="this.style.display='none';this.parentNode.classList.add('nologo')"></div><div class="sponsor-name">Ansys</div></div>
+    <div class="sponsor-card"><div class="sponsor-logo" data-name="Indian Society of Automation"><img src="isa.png" alt="Indian Society of Automation" onerror="this.style.display='none';this.parentNode.classList.add('nologo')"></div><div class="sponsor-name">Indian Society of Automation</div></div>
+  </div>
+</section>
 
 <!-- FOOTER -->
 <footer class="footer">
@@ -963,7 +997,7 @@ section,.sponsors-section{scroll-margin-top:76px;}
         <li><a href="#team">Team</a></li>
         <li><a href="#events">Events</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="#sponser">Sponsors</a></li>
+        <li><a href="#sponsors">Sponsors</a></li>
         <li><a href="#join">Join Us</a></li>
       </ul>
     </div>
@@ -1027,7 +1061,7 @@ function aSlide(id,dir){aGoTo(id,aState[id].index+dir);}
 
 /* ACTIVE NAVBAR */
 const navLinks=document.querySelectorAll(".navbar nav a:not(.join-btn)");
-const orderedIds=["home","about","achievements","projects","faculty","team","events","gallery","contact","join","sponser"];
+const orderedIds=["home","about","achievements","projects","faculty","team","events","gallery","contact","join","sponsor"];
 window.addEventListener("scroll",()=>{
   let current="home";
   orderedIds.forEach(id=>{const el=document.getElementById(id);if(!el)return;if(window.scrollY>=el.getBoundingClientRect().top+window.scrollY-180)current=id;});
